@@ -19,6 +19,12 @@ If you downloaded the source, double-click `build.cmd` first to create `GyroCali
 
 **Turns per spin** starts at 1. For extra precision, finish with 1, then raise it to 5 or 10 and press F6 again. Raising it too early can make a big miss look like a small one.
 
+## Phone page (Steam Deck and others)
+
+**https://cash-money-generator.github.io/gyro-calibrator/**
+
+For when Steam makes the spin. Temporarily bind a button to Camera 360 rotation, enter the number from the page as Dots per 360, press the button, and tell the page how it landed. It gives you the next number to try. Progress is saved on your phone.
+
 ## If something is off
 
 - **Camera doesn't move:** the game may be running as administrator (run this app the same way), or it may ignore the mouse while a controller is active.

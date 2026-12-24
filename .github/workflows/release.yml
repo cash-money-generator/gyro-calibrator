@@ -1,0 +1,27 @@
+# Pushing a version tag (v1.0.0) builds the app, tests it and publishes a release.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: cmd
+        run: call build.cmd
+      - name: Test the calibration logic
+        shell: pwsh
+        run: |
+          $p = Start-Process .\GyroCalibrator.exe '--selftest','search' -Wait -PassThru -RedirectStandardOutput out.txt
+          Get-Content out.txt
+          if ($p.ExitCode -ne 0) { exit 1 }
+          if (-not (Select-String -Path out.txt -Pattern '^PASS' -Quiet)) { Write-Error 'No test output'; exit 1 }
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME GyroCalibrator.exe --verify-tag --title "Gyro Calibrator $env:GITHUB_REF_NAME" --notes-file .github/release-notes.md

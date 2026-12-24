@@ -4,6 +4,8 @@ Finds the **Dots per 360** value Steam Input needs for a game's gyro.
 
 <img src="screenshot.png" alt="Gyro Calibrator window showing the dots per 360 value, hotkeys and spin settings" width="400">
 
+**[Download for Windows](https://github.com/cash-money-generator/gyro-calibrator/releases/latest)**
+
 If you downloaded the source, double-click `build.cmd` first to create `GyroCalibrator.exe`. It uses the compiler that comes with Windows.
 
 1. Open `GyroCalibrator.exe`, then your game. Use windowed or borderless mode if you want to see the app on top.
